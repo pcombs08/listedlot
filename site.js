@@ -1,4 +1,4 @@
-// LotPilot site: waitlist form.
+// ListedLot site: waitlist form.
 //
 // Paste the address your form service gives you between the quotes. Any service that accepts a JSON POST
 // works (Formspree, Basin, a Google Apps Script web app, your own server). Until it is set, the form tells
