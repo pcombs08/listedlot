@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LotPilot</title>
-<meta name="description" content="LotPilot turns a liquidation manifest and a pile of photos into listings for eBay, Vinted, Depop, Mercari and Facebook Marketplace, then keeps them in sync.">
-<meta property="og:title" content="LotPilot: from manifest to sold">
+<title>ListedLot</title>
+<meta name="description" content="ListedLot turns a liquidation manifest and a pile of photos into listings for eBay, Vinted, Depop, Mercari and Facebook Marketplace, then keeps them in sync.">
+<meta property="og:title" content="ListedLot: from manifest to sold">
 <meta property="og:description" content="Listing software built for liquidation lots. Manifest in, listings out, profit per lot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
   <div class="wrap">
     <a class="brand" href="./">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#2f6a55"/><rect x="8" y="21" width="13" height="11" rx="2" fill="#f6f2e9"/><rect x="19" y="21" width="13" height="11" rx="2" fill="#e4dcc8"/><rect x="13" y="12" width="13" height="10" rx="2" fill="#f6f2e9"/><path d="M24 16 L32 8 M26 8 h6 v6" stroke="#f2b33d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      LotPilot
+      ListedLot
     </a>
     <nav class="nav" aria-label="Site">
       <a href="#how">How it works</a>
@@ -35,7 +35,7 @@
     <div>
       <span class="status">In private beta. Windows first, Mac list open.</span>
       <h1>From manifest to sold.</h1>
-      <p class="lede">LotPilot is listing software built for liquidation lots. Drop in the manifest and your photos. It writes every listing, fills the sell forms on five marketplaces, takes sold items down everywhere else and shows what the lot made.</p>
+      <p class="lede">ListedLot is listing software built for liquidation lots. Drop in the manifest and your photos. It writes every listing, fills the sell forms on five marketplaces, takes sold items down everywhere else and shows what the lot made.</p>
 
       <form class="form" id="waitlist" novalidate>
         <div class="field">
@@ -81,7 +81,7 @@
       </form>
 
       <div class="form" id="wl-done" hidden>
-        <p class="msg ok" role="status"><strong>You are on the list.</strong> Watch for an email from LotPilot.</p>
+        <p class="msg ok" role="status"><strong>You are on the list.</strong> Watch for an email from ListedLot.</p>
         <p>While you wait, work out the real cost of your next lot.</p>
         <a class="btn" href="calculator.html">Open the landed-cost calculator</a>
       </div>
@@ -118,12 +118,12 @@
 <section class="block" id="how">
   <div class="wrap">
     <h2>One lot, five steps</h2>
-    <p>Most listing tools start with one item. LotPilot starts with everything on the pallet.</p>
+    <p>Most listing tools start with one item. ListedLot starts with everything on the pallet.</p>
     <ol class="steps">
       <li><h3>Import the manifest</h3><p>A spreadsheet from B-Stock, Liquidation.com, Direct Liquidation or anywhere else. You get a price sheet: a list price and a lowest offer for every line.</p></li>
-      <li><h3>Drop in your photos</h3><p>All of them at once. LotPilot sorts them into items, matches each item to its manifest line and writes the title and description.</p></li>
-      <li><h3>Fill the forms</h3><p>The LotPilot Helper add-on fills the sell form on each marketplace in your own Chrome. You check it and press Post.</p></li>
-      <li><h3>Stay in sync</h3><p>When an item sells on one site, LotPilot takes one copy down on the others. Offers inside your floor get answered.</p></li>
+      <li><h3>Drop in your photos</h3><p>All of them at once. ListedLot sorts them into items, matches each item to its manifest line and writes the title and description.</p></li>
+      <li><h3>Fill the forms</h3><p>The ListedLot Helper add-on fills the sell form on each marketplace in your own Chrome. You check it and press Post.</p></li>
+      <li><h3>Stay in sync</h3><p>When an item sells on one site, ListedLot takes one copy down on the others. Offers inside your floor get answered.</p></li>
       <li><h3>See what the lot made</h3><p>What you paid, what has sold, what is left and what the lot has earned so far.</p></li>
     </ol>
   </div>
@@ -132,7 +132,7 @@
 <section class="block" id="sites">
   <div class="wrap">
     <h2>What it does on each marketplace</h2>
-    <p>Every marketplace has rules about automation. You always press Post yourself. On the stricter sites LotPilot only prepares each later step and you make the click. It never types your passwords and never tries to get past a sign-in check.</p>
+    <p>Every marketplace has rules about automation. You always press Post yourself. On the stricter sites ListedLot only prepares each later step and you make the click. It never types your passwords and never tries to get past a sign-in check.</p>
     <div class="tablewrap">
       <table class="grid">
         <thead><tr><th>Marketplace</th><th>New listings</th><th>When an item sells elsewhere</th><th>Offers</th></tr></thead>
@@ -145,7 +145,7 @@
         </tbody>
       </table>
     </div>
-    <p class="fine" style="margin-top:14px">LotPilot is an independent tool. It is not affiliated with or endorsed by any marketplace named here.</p>
+    <p class="fine" style="margin-top:14px">ListedLot is an independent tool. It is not affiliated with or endorsed by any marketplace named here.</p>
   </div>
 </section>
 
@@ -156,7 +156,7 @@
       <div class="note"><h3>Prices come from your rules</h3><p>List at a share of retail, set a floor, drop stale prices on a schedule. The AI writes the words. It never picks a price.</p></div>
       <div class="note"><h3>It runs on your computer</h3><p>Your listings, photos and marketplace sign-ins stay on your own machine, in your own Chrome.</p></div>
       <div class="note"><h3>Practice mode comes first</h3><p>New installs only write down what they would do. You read that for a day or two, then decide what to switch on.</p></div>
-      <div class="note"><h3>It needs your computer on</h3><p>Syncing and offers run while LotPilot is open. There is no phone app yet.</p></div>
+      <div class="note"><h3>It needs your computer on</h3><p>Syncing and offers run while ListedLot is open. There is no phone app yet.</p></div>
     </div>
   </div>
 </section>
@@ -177,11 +177,11 @@
   <div class="wrap">
     <h2>Questions</h2>
     <div class="faq">
-      <details><summary>Will this get my account restricted?</summary><p>No tool can promise it will not. Every marketplace limits automation in its terms. LotPilot is built to keep you in control: it fills forms, you press Post, it works slowly, and it stops at any sign-in or "are you human" check. Start in Practice mode and switch things on one at a time.</p></details>
-      <details><summary>Do you see my passwords?</summary><p>No. You sign in to each marketplace yourself, in your own Chrome. LotPilot never asks for a marketplace password.</p></details>
+      <details><summary>Will this get my account restricted?</summary><p>No tool can promise it will not. Every marketplace limits automation in its terms. ListedLot is built to keep you in control: it fills forms, you press Post, it works slowly, and it stops at any sign-in or "are you human" check. Start in Practice mode and switch things on one at a time.</p></details>
+      <details><summary>Do you see my passwords?</summary><p>No. You sign in to each marketplace yourself, in your own Chrome. ListedLot never asks for a marketplace password.</p></details>
       <details><summary>What does it cost?</summary><p>The beta is free. Pricing will be published before the public launch, and beta testers will hear it first.</p></details>
       <details><summary>Does it work on a Mac?</summary><p>Windows comes first. Choose Mac in the form and you will get one email when the Mac version is ready.</p></details>
-      <details><summary>I do not buy lots. Is it still useful?</summary><p>Yes. Skip the manifest and drop in photos. LotPilot still sorts them into items, writes the listings and keeps your shops in sync.</p></details>
+      <details><summary>I do not buy lots. Is it still useful?</summary><p>Yes. Skip the manifest and drop in photos. ListedLot still sorts them into items, writes the listings and keeps your shops in sync.</p></details>
       <details><summary>Do I need the manifest in a certain format?</summary><p>No. Any CSV or Excel file works. You confirm which column is the description, the quantity and the retail price.</p></details>
     </div>
   </div>
@@ -190,8 +190,8 @@
 
 <footer>
   <div class="wrap">
-    <span>LotPilot. Listing software for liquidation lots.</span>
-    <span>We use your email only to send LotPilot news and your download link. We do not sell or share it.</span>
+    <span>ListedLot. Listing software for liquidation lots.</span>
+    <span>We use your email only to send ListedLot news and your download link. We do not sell or share it.</span>
   </div>
 </footer>
 
