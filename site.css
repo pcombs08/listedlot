@@ -183,3 +183,23 @@ footer .wrap { display: grid; gap: 8px; }
 @media (prefers-reduced-motion: no-preference) {
   .meter .fill { transition: width 0.25s ease; }
 }
+
+/* Time saved: two bars drawn to scale (380 min vs 120 min), then the sums behind them. */
+.timebox { margin: 28px 0 22px; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 16px; }
+.bars { display: grid; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 8.5rem 1fr 6.5rem; align-items: center; gap: 12px; }
+.bar-name { font-weight: 700; }
+.bar { height: 22px; border-radius: 4px; }
+.bar.hand { width: 100%; background: var(--line); }
+.bar.ours { width: 31.6%; background: var(--green); }
+.bar-val { text-align: right; font-family: var(--mono); }
+.saved { font-size: 1.15rem; }
+.saved strong { background: var(--amber); color: var(--amber-ink); padding: 2px 8px; border-radius: 4px; }
+.timetable { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.97rem; }
+.timetable th, .timetable td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.timetable th { font-size: 0.85rem; color: var(--ink-soft); font-weight: 700; }
+.timetable .r { text-align: right; }
+@media (max-width: 560px) {
+  .bar-row { grid-template-columns: 1fr auto; }
+  .bar-row .bar { grid-column: 1 / -1; grid-row: 2; }
+}.timetable th:nth-child(2), .timetable td:nth-child(2) { white-space: nowrap; }
