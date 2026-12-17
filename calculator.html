@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed-cost calculator</title>
+<meta name="description" content="Work out what a liquidation lot really costs: bid, buyer's fee, freight and tax, as a share of retail, with the highest bid that still hits your target.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#2f6a55"/><rect x="8" y="21" width="13" height="11" rx="2" fill="#f6f2e9"/><rect x="19" y="21" width="13" height="11" rx="2" fill="#e4dcc8"/><rect x="13" y="12" width="13" height="10" rx="2" fill="#f6f2e9"/><path d="M24 16 L32 8 M26 8 h6 v6" stroke="#f2b33d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      LotPilot
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="./#how">How it works</a>
+      <a href="./#sites">Marketplaces</a>
+      <a href="calculator.html" aria-current="page">Landed-cost calculator</a>
+      <a href="./#questions">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="calc-head">
+  <div class="wrap">
+    <h1>The bid is not what you pay.</h1>
+    <p>Enter a lot's numbers to see its landed cost, what share of retail that is, and the highest bid that still meets your target. The example is filled in; replace it with your lot.</p>
+  </div>
+</div>
+
+<div class="wrap calc">
+  <form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+    <h2>Your lot</h2>
+
+    <h3>What you pay</h3>
+    <div class="inrow"><label for="c-bid">Winning bid</label><div class="affix usd"><span>$</span><input type="number" id="c-bid" min="0" step="1" value="650" inputmode="decimal"></div></div>
+    <div class="inrow"><label for="c-fee">Buyer's fee<small>Charged by the auction site on the bid</small></label><div class="affix pct"><input type="number" id="c-fee" min="0" step="0.1" value="5" inputmode="decimal"><span>%</span></div></div>
+    <div class="inrow"><label for="c-ship">Freight to you<small>The site's shipping quote, or your fuel if you pick up</small></label><div class="affix usd"><span>$</span><input type="number" id="c-ship" min="0" step="1" value="210" inputmode="decimal"></div></div>
+    <div class="inrow"><label for="c-tax">Sales tax<small>0 if you have a resale certificate on file</small></label><div class="affix pct"><input type="number" id="c-tax" min="0" step="0.1" value="0" inputmode="decimal"><span>%</span></div></div>
+    <div class="inrow"><label for="c-other">Other costs<small>Liftgate, storage, pallet disposal</small></label><div class="affix usd"><span>$</span><input type="number" id="c-other" min="0" step="1" value="0" inputmode="decimal"></div></div>
+
+    <h3>What is in it</h3>
+    <div class="inrow"><label for="c-retail">Total retail on the manifest</label><div class="affix usd"><span>$</span><input type="number" id="c-retail" min="0" step="1" value="4180" inputmode="decimal"></div></div>
+    <div class="inrow"><label for="c-units">Units on the manifest</label><div class="affix plain"><input type="number" id="c-units" min="1" step="1" value="46" inputmode="numeric"></div></div>
+    <div class="inrow"><label for="c-dead">Units you expect to be unsellable<small>Broken, missing or not worth listing</small></label><div class="affix pct"><input type="number" id="c-dead" min="0" max="100" step="1" value="10" inputmode="decimal"><span>%</span></div></div>
+
+    <h3>How you sell</h3>
+    <div class="inrow"><label for="c-sell">Average sale price, as a share of retail</label><div class="affix pct"><input type="number" id="c-sell" min="0" step="1" value="40" inputmode="decimal"><span>%</span></div></div>
+    <div class="inrow"><label for="c-mfee">Marketplace and payment fees</label><div class="affix pct"><input type="number" id="c-mfee" min="0" max="100" step="0.1" value="13" inputmode="decimal"><span>%</span></div></div>
+    <div class="inrow"><label for="c-out">Shipping and supplies you pay, per sale</label><div class="affix usd"><span>$</span><input type="number" id="c-out" min="0" step="0.5" value="2" inputmode="decimal"></div></div>
+
+    <h3>Your rule</h3>
+    <div class="inrow"><label for="c-target">Highest landed cost you accept, as a share of retail</label><div class="affix pct"><input type="number" id="c-target" min="1" max="100" step="1" value="25" inputmode="decimal"><span>%</span></div></div>
+  </form>
+
+  <div class="panel results" aria-live="polite">
+    <h2>What it really costs</h2>
+    <div class="verdict good" id="r-verdict">
+      <span id="r-verdict-label">Landed cost as a share of retail</span>
+      <span class="big" id="r-pct">0%</span>
+      <span id="r-verdict-text"></span>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div class="fill" id="r-fill" style="width:0%"></div>
+      <div class="mark" id="r-mark" style="left:50%"><i id="r-mark-label">your limit</i></div>
+      <span class="scale" style="left:0">0%</span>
+      <span class="scale" style="right:0">50% of retail</span>
+    </div>
+    <div class="out">
+      <div class="strong"><span>Landed cost</span><b id="r-landed">$0</b></div>
+      <div><span>Over the bid</span><b id="r-over">$0</b></div>
+      <div><span>Cost per unit on the manifest</span><b id="r-unit">$0</b></div>
+      <div><span>Cost per sellable unit</span><b id="r-sellunit">$0</b></div>
+      <div class="strong"><span>Highest bid that meets your rule</span><b id="r-maxbid">$0</b></div>
+    </div>
+
+    <h2 style="margin-top:8px">If it sells the way you expect</h2>
+    <div class="out">
+      <div><span>Sales, before fees</span><b id="r-rev">$0</b></div>
+      <div><span>Fees, shipping and supplies</span><b id="r-costs">$0</b></div>
+      <div class="strong"><span>Profit on the lot</span><b id="r-profit">$0</b></div>
+      <div><span>Return on what you paid</span><b id="r-roi">0%</b></div>
+      <div><span>Sellable units you must sell to get your money back</span><b id="r-be">0</b></div>
+    </div>
+    <p class="fine">Estimates from the numbers you enter, not a forecast. Manifests can be wrong, and lots can lose money. Tax is applied to the bid plus the buyer's fee; check how your auction site charges it.</p>
+    <a class="btn quiet" href="landed-cost-calculator.xlsx" download>Download for Google Sheets or Excel</a>
+  </div>
+</div>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Won the lot? List all of it this afternoon.</h2>
+        <p>LotPilot turns the manifest and your photos into listings on five marketplaces and shows what the lot made.</p>
+      </div>
+      <a class="btn" href="./#waitlist">Join the waitlist</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LotPilot. Listing software for liquidation lots.</span>
+    <span>This calculator runs in your browser. The numbers you enter are not sent anywhere.</span>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+</body>
+</html>
